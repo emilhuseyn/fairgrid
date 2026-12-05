@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairGrid - check my pay against the rule</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+</head>
+<body>
+<main>
+  <div class="tag">Check my pay - for employees</div>
+  <h1 id="ruleTitle">Check your pay against the published rule</h1>
+  <p class="lead" id="ruleSub"></p>
+
+  <div class="split">
+    <div>
+      <div class="card">
+        <h3>Your position</h3>
+        <p class="small muted">Take these from your contract, your last review or your payslip. They stay in your browser; only the four numbers below are sent to an X Layer node as a free read call.</p>
+        <div class="grid2">
+          <div><label class="f" for="g">Job grade</label><select id="g"></select></div>
+          <div><label class="f" for="s">Step</label><select id="s"></select></div>
+          <div><label class="f" for="p">Performance band</label><select id="p"></select></div>
+          <div><label class="f" for="c">Working conditions</label><select id="c"></select></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="small muted">The rule pays</div>
+          <div class="big" id="pay">-</div>
+          <div class="small" id="paySrc"></div>
+        </div>
+        <div class="pins" id="bits" aria-label="Input pins sent to the circuit"></div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn ghost" id="askChain" type="button">Ask X Layer</button>
+          <span class="status-line" id="chainStatus"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Compare with your payslip</h3>
+        <label class="f" for="actual">Your monthly base pay (before tax)</label>
+        <div class="row"><input id="actual" type="number" min="0" style="max-width:220px"><button class="btn" id="compare" type="button">Compare</button></div>
+        <div id="cmp" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Can I trust this rule?</h3>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>What the rule cannot see</h3>
+        <p class="small">The circuit has exactly 10 input pins: grade, step, performance band and working-conditions tier. It has no pin for <span id="notIn"></span>. Whatever HR does elsewhere, this rule's answer cannot depend on those.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" style="margin-top:20px" id="letterCard">
+    <div class="row" style="justify-content:space-between"><h3>Draft: request for pay information (Article 7, Directive (EU) 2023/970)</h3>
+      <div class="row noprint"><button class="btn ghost" id="copyLetter" type="button">Copy</button><button class="btn ghost" type="button" onclick="window.print()">Print</button></div></div>
+    <p class="small muted noprint">A starting point, not legal advice. Your country's law sets the exact rights and deadlines. Edit before sending.</p>
+    <div class="letter" id="letter" contenteditable="true"></div>
+  </div>
+</main>
+<script type="module" src="js/check.js"></script>
+</body>
+</html>

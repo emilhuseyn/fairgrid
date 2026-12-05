@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairGrid Studio - write and publish a pay rule</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+</head>
+<body>
+<main>
+  <div class="tag">Studio - for HR</div>
+  <h1>Write the pay rule, then publish it as a circuit</h1>
+  <p class="lead">Edit the grid and the add-ons. FairGrid recompiles the circuit and re-checks all 1,024 inputs as you type. Publishing needs a wallet with about 0.002 OKB on X Layer; everything before that is free.</p>
+
+  <div class="split">
+    <div>
+      <div class="card">
+        <h3>Rule</h3>
+        <div class="grid2">
+          <div><label class="f" for="employer">Employer</label><input id="employer"></div>
+          <div><label class="f" for="title">Rule title</label><input id="title"></div>
+          <div><label class="f" for="effective">Effective from</label><input id="effective" type="date"></div>
+          <div class="grid2">
+            <div><label class="f" for="currency">Currency</label><input id="currency" maxlength="3"></div>
+            <div><label class="f" for="unit">Rounding unit</label><select id="unit"><option>1</option><option>5</option><option>10</option><option>50</option><option>100</option></select></div>
+          </div>
+        </div>
+        <h3 style="margin-top:18px">Monthly base pay by grade and step</h3>
+        <p class="small muted">Rows are job grades from your job evaluation; columns are steps (time in grade). Amounts are monthly, rounded to the unit.</p>
+        <div style="overflow-x:auto"><table class="gridedit" id="grid"></table></div>
+        <div class="grid2" style="margin-top:14px">
+          <div><h3>Performance add-on (monthly)</h3><table class="gridedit" id="perf"></table></div>
+          <div><h3>Working-conditions allowance (monthly)</h3><table class="gridedit" id="cond"></table></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn ghost" id="loadDemo" type="button">Reset to demo rule</button>
+          <span class="small muted">Pay for an employee = grid[grade][step] + performance add-on + conditions allowance.</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Circuit</h3>
+        <p class="small">Input pins (the only things the rule can see):</p>
+        <div class="pins" id="pinsViz"></div>
+        <p class="small muted" id="notInputs"></p>
+        <ul class="checks" id="checks"></ul>
+        <div class="kpi" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+          <div class="card"><div class="k">NAND gates</div><div class="v" id="kGates">-</div></div>
+          <div class="card"><div class="k">Netlist bytes</div><div class="v" id="kBytes">-</div></div>
+          <div class="card"><div class="k">Output bits</div><div class="v" id="kOut">-</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Publish on X Layer</h3>
+        <label class="f" for="proc">TapeOut processor</label>
+        <div class="row"><input id="proc" class="mono" style="flex:1"><button class="btn ghost" id="readProc" type="button">Read</button></div>
+        <div id="procInfo" class="small" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn ghost" id="dryRun" type="button">Run on X Layer (dry run)</button>
+          <button class="btn" id="publish" type="button">Publish with my wallet</button>
+        </div>
+        <div class="status-line" id="pubStatus"></div>
+        <div id="dryOut"></div>
+        <div id="pubOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px" id="recordCard">
+    <div class="row" style="justify-content:space-between"><h3>Rule record</h3><button class="btn ghost noprint" id="printRec" type="button">Print / save as PDF</button></div>
+    <div id="record" class="small"></div>
+  </div>
+</main>
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>

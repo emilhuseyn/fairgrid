@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairGrid - pay rules your employees can check</title>
+<meta name="description" content="FairGrid turns an employer's pay structure into a gender-blind TapeOut circuit on X Layer that anyone can run for free. Built for the EU Pay Transparency Directive.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="tag">For the EU Pay Transparency Directive</div>
+    <h1>Pay rules your employees can check.</h1>
+    <p class="lead">FairGrid turns your pay structure into a circuit on X Layer. The circuit has no input for gender, it cannot be changed once published, and anyone can run it for free. Employees check their own pay in a minute. HR gets a gap report that separates what the rule explains from pay that sits outside it.</p>
+    <div class="row cta">
+      <a class="btn" href="studio.html">Open the Studio</a>
+      <a class="btn ghost" href="check.html">Check pay on the demo rule</a>
+      <a class="btn ghost" href="report.html">Gap report on demo payroll</a>
+    </div>
+    <p class="small muted">No wallet needed to try it. The demo employer (Harbor &amp; Co.) and its payroll are fictional.</p>
+  </section>
+
+  <h2>The problem</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>The law changed</h3>
+      <p class="small">EU Directive 2023/970 had to be in national law by <b>7 June 2026</b>. Employers must make the criteria for pay and pay progression available to workers, answer an individual's request for pay information within <b>two months</b>, and base pay structures on objective, gender-neutral criteria. Employers with 150 or more workers report gender pay gaps from June 2027. A gap of <b>5% or more</b> in a category of workers that objective, gender-neutral criteria do not justify, and that is not fixed within six months, triggers a joint pay assessment with worker representatives. In a dispute, the burden of proof shifts to the employer.</p>
+    </div>
+    <div class="card">
+      <h3>Pay rules live in spreadsheets</h3>
+      <p class="small">Most pay grids sit in an HR spreadsheet that can change quietly, that employees cannot run, and that nobody can later prove was the one in force. When a worker asks "why am I paid this?", HR answers by hand. When a court asks "were your criteria neutral and applied?", the employer has to reconstruct it. Pay-equity software analyses gaps, but the rule itself still lives where only HR can see and edit it.</p>
+    </div>
+  </div>
+
+  <h2 id="how">How FairGrid works</h2>
+  <ol class="steps">
+    <li><b>Write the rule.</b> In the Studio, HR enters the grade by step grid (8 x 8) plus a performance add-on and a working-conditions allowance. These are the criteria the directive itself names: skills, effort, responsibility and working conditions.</li>
+    <li><b>Compile it.</b> FairGrid compiles the rule into a NAND-gate circuit with exactly 10 input pins: grade, step, performance band, conditions tier. The demo rule is 341 gates. Every one of the 1,024 possible inputs is simulated and compared with the table before anything is published.</li>
+    <li><b>Dry run on X Layer.</b> Before spending anything, FairGrid executes the real TapeOut contracts on live X Layer state (eth_simulateV1): mint the NAND transistors, tape out, then call <span class="mono">eval()</span> on the new circuit. You see the circuit number it would get and the on-chain answers.</li>
+    <li><b>Publish.</b> HR's own wallet tapes the circuit out on a TapeOut processor on X Layer. Cost today: about 0.002 OKB per rule version. FairGrid never holds keys. The block timestamp records when this version took effect.</li>
+    <li><b>Share one link.</b> An employee opens it. Their browser reads the tapeout transaction from X Layer, recompiles the rule, and checks the bytes match exactly. Then it asks the chain: <i>what does the rule pay for my grade, step, band and tier?</i> If their payslip is lower, FairGrid drafts an Article 7 information request.</li>
+    <li><b>Report.</b> HR loads a payroll CSV. It never leaves the browser. The report computes the gap indicators, splits the gap into the part the rule explains and the part caused by pay outside the rule, flags categories at 5% or more, and lists every employee paid off-rule.</li>
+  </ol>
+
+  <h2>Why a circuit, and not a PDF</h2>
+  <div class="grid3">
+    <div class="card"><h3>Gender-blind by construction</h3><p class="small">A circuit can only use its input pins. The FairGrid circuit has 10, and the chain reports the count. Gender, age, nationality, part-time status and leave are not inputs, so the rule cannot depend on them. A policy document can only promise that.</p></div>
+    <div class="card"><h3>Frozen and timestamped</h3><p class="small">A taped-out TapeOut circuit cannot be modified. Changing the rule means publishing a new version, with a new circuit number and block time, so "which rule applied in March?" has one answer.</p></div>
+    <div class="card"><h3>Free to run, for anyone</h3><p class="small"><span class="mono">eval()</span> is a free read call on X Layer. Employees, works councils, auditors and courts can run the rule without an account, a wallet, or asking HR. All 1,024 inputs are simulated in the browser on the bytes read from the chain.</p></div>
+  </div>
+
+  <h2>Who it is for</h2>
+  <table>
+    <tr><th>Who</th><th>What they get</th></tr>
+    <tr><td>HR and reward teams at EU employers with about 100-1,000 staff</td><td>A pay rule they can publish and prove, Article 7 answers by link instead of by hand, and an Article 9-style gap report that shows which gaps the rule explains.</td></tr>
+    <tr><td>Payroll providers and HR consultancies</td><td>A white-label "verified pay rule" for their clients, and the same report for each client.</td></tr>
+    <tr><td>Employees, works councils and unions</td><td>A way to check pay against the rule in force, without trusting the employer's spreadsheet.</td></tr>
+    <tr><td>Auditors and employment lawyers</td><td>One record of the rule, its effective time and its exact behaviour on every input.</td></tr>
+  </table>
+
+  <h2>Planned revenue model</h2>
+  <table>
+    <tr><th>Plan</th><th>Price</th><th>Includes</th></tr>
+    <tr><td>Employees</td><td>Free</td><td>Checking pay on any published rule, Article 7 request drafts.</td></tr>
+    <tr><td>Team</td><td>EUR 1 per employee per month, minimum EUR 49</td><td>Studio, rule versions, gap reports, request answers, audit export. On-chain cost passed through at cost (about 0.002 OKB per version).</td></tr>
+    <tr><td>Partner</td><td>Revenue share</td><td>Payroll providers and HR consultancies offer FairGrid to their clients under their own brand.</td></tr>
+  </table>
+  <p class="small muted">FairGrid has no customers or revenue yet. These prices are a plan, sized against pay-equity tools that charge per employee.</p>
+
+  <h2>What FairGrid uses from TapeOut and X Layer</h2>
+  <table>
+    <tr><th>Piece</th><th>Used for</th></tr>
+    <tr><td>TapeOut circuits</td><td>Each pay rule version is a NAND circuit taped out on a public TapeOut processor on X Layer (chain 196).</td></tr>
+    <tr><td>Transistor contract (ERC-1155 NAND)</td><td>The NAND transistors a rule needs are minted, then burned at tapeout.</td></tr>
+    <tr><td><span class="mono">tapeout()</span> transaction</td><td>Its calldata holds the exact netlist bytes; employees' browsers read it back and compare byte-for-byte.</td></tr>
+    <tr><td><span class="mono">eval()</span> and <span class="mono">circuitInfo()</span></td><td>Free on-chain answers for each employee, and the pin count that proves which inputs exist.</td></tr>
+    <tr><td>TapeOut factory <span class="mono">isCPU()</span></td><td>Confirms the processor is a genuine TapeOut processor before anything is shown or signed.</td></tr>
+    <tr><td>X Layer RPC with eth_simulateV1</td><td>The dry run: mint, tapeout and eval on live state, with nothing signed or sent.</td></tr>
+  </table>
+</main>
+<script type="module">
+  import { chrome } from './js/ui.js';
+  chrome('index.html');
+</script>
+</body>
+</html>

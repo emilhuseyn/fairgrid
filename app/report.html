@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairGrid - pay gap report against the frozen rule</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+</head>
+<body>
+<main>
+  <div class="tag">Gap report - for HR</div>
+  <h1>Which part of the gap does the rule explain?</h1>
+  <p class="lead" id="sub">Load a payroll CSV. FairGrid works out what the frozen rule pays each person, then splits the gender pay gap into the part the rule explains and the part caused by pay outside the rule. The file never leaves your browser.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>1. Rule</h3>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div class="card">
+      <h3>2. Payroll</h3>
+      <p class="small">Columns: <span class="mono">employee_id, gender (F/M/X), grade (1-8), step (1-8), performance (0-3), conditions (0-3), monthly_base_pay</span></p>
+      <div class="row">
+        <button class="btn" id="useDemo" type="button">Use synthetic demo payroll (120 people)</button>
+        <label class="btn ghost" for="file" style="margin:0">Load my CSV<input id="file" type="file" accept=".csv,text/csv" class="hidden"></label>
+      </div>
+      <div class="status-line" id="loadStatus"></div>
+    </div>
+  </div>
+
+  <div id="out" class="hidden">
+    <h2>Gap indicators</h2>
+    <div class="kpi">
+      <div class="card"><div class="k">Mean gap</div><div class="v" id="kMean"></div></div>
+      <div class="card"><div class="k">Median gap</div><div class="v" id="kMedian"></div></div>
+      <div class="card"><div class="k">Explained by the rule</div><div class="v" id="kRule"></div></div>
+      <div class="card"><div class="k">Pay outside the rule</div><div class="v" id="kOff"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <p class="small" id="barText" style="margin-bottom:0"></p>
+    </div>
+
+    <h2>By category of workers (job grade)</h2>
+    <p class="small muted">The rule treats everyone in a grade as doing work of equal value. A gap inside a grade that the rule does not explain is what Article 10 looks at: 5% or more, not remedied within six months, means a joint pay assessment.</p>
+    <div class="card" style="overflow-x:auto"><table id="byGrade"></table></div>
+
+    <h2>People paid outside the rule</h2>
+    <p class="small muted">Below the rule: fix or document a gender-neutral reason. Above the rule: document why, or the premium becomes part of the gap.</p>
+    <div class="card" style="overflow-x:auto"><table id="devs"></table></div>
+
+    <h2>More indicators</h2>
+    <div class="grid2">
+      <div class="card"><h3>Variable components (performance and conditions add-ons)</h3><table id="varTbl"></table></div>
+      <div class="card"><h3>Pay quartiles</h3><table id="quart"></table></div>
+    </div>
+
+    <h2>Checked against X Layer</h2>
+    <div class="card">
+      <p class="small" id="chainIntro"></p>
+      <div class="row"><button class="btn ghost" id="spot" type="button">Re-check every distinct position on X Layer</button><span class="status-line" id="spotStatus"></span></div>
+    </div>
+    <div class="row noprint" style="margin-top:18px"><button class="btn" type="button" onclick="window.print()">Print / save report as PDF</button></div>
+  </div>
+</main>
+<script type="module" src="js/report-page.js"></script>
+</body>
+</html>
